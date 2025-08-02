@@ -60,11 +60,17 @@
       >
         @if (apps$ | async; as availableApps) {
           @for (appName of availableApps; track appName) {
-            <mat-option class="app-name-option" [value]="appName">{{ appName }}</mat-option>
+            <mat-option class="app-name-option" [value]="appName">{{
+              appName
+            }}</mat-option>
           }
         }
         @if (selectedAppControl.value && isLoadingApps()) {
-          <mat-option class="app-name-option" [value]="selectedAppControl.value">{{ selectedAppControl.value }}</mat-option>
+          <mat-option
+            class="app-name-option"
+            [value]="selectedAppControl.value"
+            >{{ selectedAppControl.value }}</mat-option
+          >
         }
       </mat-select>
     </div>
@@ -136,7 +142,9 @@
     @if (this.selectedEvent && showSidePanel) {
       <div class="details-panel-container">
         <div class="details-content">
-          <div style="display: flex; justify-content: flex-end; margin-top: 10px">
+          <div
+            style="display: flex; justify-content: flex-end; margin-top: 10px"
+          >
             <mat-paginator
               class="event-paginator"
               [length]="eventData.size"
@@ -184,7 +192,7 @@
   </mat-drawer>
   <div class="chat-container">
     @if (appName != "") {
-      <div class="chat-toolbar" [ngClass]="{'edit-mode': isEvalEditMode()}">
+      <div class="chat-toolbar" [ngClass]="{ 'edit-mode': isEvalEditMode() }">
         @if (!showSidePanel) {
           <span
             class="material-symbols-outlined"
@@ -209,7 +217,13 @@
           </div>
           <div class="toolbar-actions">
             @if (this.isEvalEditMode()) {
-              <button mat-button (click)="cancelEditEvalCase()" style="height: 30px">Cancel</button>
+              <button
+                mat-button
+                (click)="cancelEditEvalCase()"
+                style="height: 30px"
+              >
+                Cancel
+              </button>
               <button
                 mat-flat-button
                 (click)="saveEvalCase()"
@@ -274,9 +288,11 @@
                 download
               </span>
               @if (importSessionEnabledObs | async) {
-                <span class="material-symbols-outlined toolbar-icon"
+                <span
+                  class="material-symbols-outlined toolbar-icon"
                   matTooltip="Import session"
-                  (click)="importSession()" >
+                  (click)="importSession()"
+                >
                   upload
                 </span>
               }
@@ -307,7 +323,9 @@
                   Error message: <br />
                   <pre class="error">{{ loadingError() }}</pre>
                 } @else {
-                  <pre class="warning">Warning: No agents found in current folder.</pre>
+                  <pre class="warning">
+Warning: No agents found in current folder.</pre
+                  >
                 }
               </div>
             }
@@ -315,7 +333,12 @@
         }
       }
       @if (longRunningEvents.length > 0) {
-        <button mat-fab color="primary" class="fab-button" (click)="openDialog()">
+        <button
+          mat-fab
+          color="primary"
+          class="fab-button"
+          (click)="openDialog()"
+        >
           <mat-icon>priority_high</mat-icon>
         </button>
       }
@@ -326,7 +349,7 @@
             <div
               [ngClass]="{
                 'user-message': message.role === 'user',
-                'bot-message': message.role === 'bot'
+                'bot-message': message.role === 'bot',
               }"
             >
               @if (message.role === "bot") {
@@ -334,9 +357,38 @@
                   mat-mini-fab
                   (click)="clickEvent(i)"
                   [matTooltip]="getAgentNameFromEvent(i)"
-                  [class]="customIconColorClass(i)"
                 >
-                  <mat-icon fontSet="material-symbols-outlined">robot_2</mat-icon>
+                  <mat-icon>
+                    <svg
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        fill-rule="evenodd"
+                        clip-rule="evenodd"
+                        d="M18.5724 0.480116C18.7757 -0.160038 19.6843 -0.160039 19.8875 0.480115L20.6971 3.03038C20.7649 3.24375 20.9325 3.4109 21.1465 3.47844L23.5184 4.28562C24.1605 4.48824 24.1605 5.39411 23.5184 5.59673L21.1465 6.40391C20.9325 6.47145 20.7649 6.6386 20.6971 6.85198L19.8875 9.40224C19.6843 10.0424 18.7757 10.0424 18.5724 9.40224L17.7628 6.85198C17.6951 6.6386 17.5274 6.47145 17.3134 6.40391L14.7555 5.59673C14.1134 5.39411 14.1134 4.48824 14.7555 4.28562L17.3134 3.47844C17.5274 3.4109 17.6951 3.24375 17.7628 3.03038L18.5724 0.480116ZM8.49612 24C13.1884 24 16.9922 20.2076 16.9922 15.5294C16.9922 10.8512 13.1884 7.05882 8.49612 7.05882C3.80384 7.05882 0 10.8512 0 15.5294C0 20.2076 3.80384 24 8.49612 24Z"
+                        fill="url(#paint0_linear_201_6282)"
+                      />
+                      <defs>
+                        <linearGradient
+                          id="paint0_linear_201_6282"
+                          x1="2.5"
+                          y1="22"
+                          x2="21.5"
+                          y2="3"
+                          gradientUnits="userSpaceOnUse"
+                        >
+                          <stop stop-color="#37A4FF" />
+                          <stop offset="0.391843" stop-color="#4E1FEE" />
+                          <stop offset="0.701917" stop-color="#A700FF" />
+                        </linearGradient>
+                      </defs>
+                    </svg>
+                  </mat-icon>
+                  <!-- <mat-icon fontSet="material-symbols-outlined">robot_2</mat-icon> -->
                 </button>
               }
               @if (!message.functionCall && !message.functionResponse) {
@@ -344,22 +396,33 @@
                   class="message-card"
                   [ngClass]="{ 'eval-fail': message.evalStatus === 2 }"
                   [ngStyle]="{
-                    'background-color': shouldMessageHighlighted(i) ? 'rgb(15, 82, 35)' : ''
+                    'background-color': shouldMessageHighlighted(i)
+                      ? 'rgb(15, 82, 35)'
+                      : '',
                   }"
                 >
                   @if (message.isLoading) {
-                    <mat-progress-bar class="loading-bar" mode="buffer"></mat-progress-bar>
+                    <mat-progress-bar
+                      class="loading-bar"
+                      mode="buffer"
+                    ></mat-progress-bar>
                   }
                   @if (message.attachments) {
                     <div class="attachments">
                       @for (file of message.attachments; track file) {
                         <div class="attachment">
                           @if (file.file.type.startsWith("image/")) {
-                            <img [src]="file.url" alt="attachment" class="image-preview-chat" />
+                            <img
+                              [src]="file.url"
+                              alt="attachment"
+                              class="image-preview-chat"
+                            />
                           }
                           @if (!file.file.type.startsWith("image/")) {
                             <mat-icon>insert_drive_file</mat-icon>
-                            <a [href]="file.url" download>{{ file.file.name }}</a>
+                            <a [href]="file.url" download>{{
+                              file.file.name
+                            }}</a>
                           }
                         </div>
                       }
@@ -417,8 +480,10 @@
                             class="message-text"
                             [data]="message.text"
                             [ngStyle]="{
-                              'font-style': message.thought ? 'italic' : 'normal',
-                              color: message.thought ? '#9aa0a6' : 'white'
+                              'font-style': message.thought
+                                ? 'italic'
+                                : 'normal',
+                              color: message.thought ? '#9aa0a6' : 'white',
                             }"
                           ></markdown>
                         }
@@ -426,7 +491,11 @@
                     </div>
                     @if (message.renderedContent) {
                       <div>
-                        <div [innerHTML]="renderGooglerSearch(message.renderedContent)"></div>
+                        <div
+                          [innerHTML]="
+                            renderGooglerSearch(message.renderedContent)
+                          "
+                        ></div>
                       </div>
                     }
                   </div>
@@ -435,8 +504,12 @@
                   }
                   @if (message.codeExecutionResult) {
                     <div>
-                      <div>Outcome: {{ message.codeExecutionResult.outcome }}</div>
-                      <div>Output: {{ message.codeExecutionResult.output }}</div>
+                      <div>
+                        Outcome: {{ message.codeExecutionResult.outcome }}
+                      </div>
+                      <div>
+                        Output: {{ message.codeExecutionResult.output }}
+                      </div>
                     </div>
                   }
                   @if (message.inlineData) {
@@ -450,7 +523,9 @@
                                   class="generated-image"
                                   alt="image"
                                   [src]="message.inlineData.data"
-                                  (click)="openViewImageDialog(message.inlineData.data)"
+                                  (click)="
+                                    openViewImageDialog(message.inlineData.data)
+                                  "
                                 />
                               </div>
                             }
@@ -505,7 +580,9 @@
                               class="image-preview-chat"
                               alt="image"
                               [src]="message.inlineData.data"
-                              (click)="openViewImageDialog(message.inlineData.data)"
+                              (click)="
+                                openViewImageDialog(message.inlineData.data)
+                              "
                             />
                           </div>
                         } @else {
@@ -524,7 +601,9 @@
                       <div class="actual-expected-compare-container">
                         @if (message.actualInvocationToolUses) {
                           <div class="actual-result">
-                            <div class="eval-response-header header-actual">Actual tool uses:</div>
+                            <div class="eval-response-header header-actual">
+                              Actual tool uses:
+                            </div>
                             <ngx-json-viewer
                               [json]="message.actualInvocationToolUses"
                             ></ngx-json-viewer>
@@ -539,19 +618,30 @@
                           </div>
                         } @else if (message.actualFinalResponse) {
                           <div class="actual-result">
-                            <div class="eval-response-header header-actual">Actual response:</div>
+                            <div class="eval-response-header header-actual">
+                              Actual response:
+                            </div>
                             <div>{{ message.actualFinalResponse }}</div>
                           </div>
                           <div class="expected-result">
-                            <div class="eval-response-header header-expected">Expected response:</div>
+                            <div class="eval-response-header header-expected">
+                              Expected response:
+                            </div>
                             <div>{{ message.expectedFinalResponse }}</div>
                           </div>
                         }
                       </div>
-                      @if (message.evalScore !== undefined && message.evalThreshold !== undefined) {
+                      @if (
+                        message.evalScore !== undefined &&
+                        message.evalThreshold !== undefined
+                      ) {
                         <div class="score-threshold-container">
-                          <span class="header-actual">Match score: {{ message.evalScore }}</span>
-                          <span class="header-expected">Threshold: {{ message.evalThreshold }}</span>
+                          <span class="header-actual"
+                            >Match score: {{ message.evalScore }}</span
+                          >
+                          <span class="header-expected"
+                            >Threshold: {{ message.evalThreshold }}</span
+                          >
                         </div>
                       }
                     </div>
@@ -561,7 +651,10 @@
               @if (message.functionCall) {
                 <button
                   mat-stroked-button
-                  [ngClass]="{'function-event-button-highlight': shouldMessageHighlighted(i)}"
+                  [ngClass]="{
+                    'function-event-button-highlight':
+                      shouldMessageHighlighted(i),
+                  }"
                   class="function-event-button"
                   (click)="clickEvent(i)"
                 >
@@ -572,7 +665,10 @@
               @if (message.functionResponse) {
                 <button
                   mat-stroked-button
-                  [ngClass]="{'function-event-button-highlight': shouldMessageHighlighted(i)}"
+                  [ngClass]="{
+                    'function-event-button-highlight':
+                      shouldMessageHighlighted(i),
+                  }"
                   class="function-event-button"
                   (click)="clickEvent(i)"
                 >
@@ -583,14 +679,22 @@
               <div
                 [ngClass]="{
                   'eval-pass': message.evalStatus === 1,
-                  'eval-fail': message.evalStatus === 2
+                  'eval-fail': message.evalStatus === 2,
                 }"
               >
                 <span class="material-symbols-outlined">{{
-                  message.evalStatus === 1 ? "check" : message.evalStatus === 2 ? "close" : ""
+                  message.evalStatus === 1
+                    ? "check"
+                    : message.evalStatus === 2
+                      ? "close"
+                      : ""
                 }}</span>
                 <span>{{
-                  message.evalStatus === 1 ? "Pass" : message.evalStatus === 2 ? "Fail" : ""
+                  message.evalStatus === 1
+                    ? "Pass"
+                    : message.evalStatus === 2
+                      ? "Fail"
+                      : ""
                 }}</span>
               </div>
               @if (evalCase && message.role === "bot" && isEvalEditMode()) {
@@ -613,7 +717,9 @@
                       delete
                     </span>
                   </div>
-                } @else if ((isEditFunctionArgsEnabledObs | async) && message.functionCall) {
+                } @else if (
+                  (isEditFunctionArgsEnabledObs | async) && message.functionCall
+                ) {
                   <div>
                     <span
                       class="material-symbols-outlined eval-case-edit-button"
@@ -637,23 +743,42 @@
       }
       @if (appName != "" && isChatMode()) {
         <div class="chat-input">
-          <input type="file" multiple hidden (change)="onFileSelect($event)" #fileInput />
+          <input
+            type="file"
+            multiple
+            hidden
+            (change)="onFileSelect($event)"
+            #fileInput
+          />
           <mat-form-field class="input-field" appearance="outline">
-            @if ((selectedFiles.length && appName != "") || updatedSessionState()) {
+            @if (
+              (selectedFiles.length && appName != "") || updatedSessionState()
+            ) {
               <div class="file-preview">
                 @for (file of selectedFiles; track file; let i = $index) {
                   <div>
                     @if (file.file.type.startsWith("image/")) {
                       <div class="image-container">
-                        <img [src]="file.url" alt="preview" class="image-preview" />
-                        <button mat-icon-button (click)="removeFile(i)" class="delete-button">
+                        <img
+                          [src]="file.url"
+                          alt="preview"
+                          class="image-preview"
+                        />
+                        <button
+                          mat-icon-button
+                          (click)="removeFile(i)"
+                          class="delete-button"
+                        >
                           <mat-icon color="warn">close</mat-icon>
                         </button>
                       </div>
-                    }
-                    @else if (!file.file.type.startsWith("image/")) {
+                    } @else if (!file.file.type.startsWith("image/")) {
                       <div class="file-container">
-                        <button mat-icon-button (click)="removeFile(i)" class="delete-button">
+                        <button
+                          mat-icon-button
+                          (click)="removeFile(i)"
+                          class="delete-button"
+                        >
                           <mat-icon color="warn">close</mat-icon>
                         </button>
                         <div class="file-info">
@@ -666,7 +791,11 @@
                 }
                 @if (updatedSessionState()) {
                   <div class="file-container">
-                    <button mat-icon-button (click)="removeStateUpdate()" class="delete-button">
+                    <button
+                      mat-icon-button
+                      (click)="removeStateUpdate()"
+                      class="delete-button"
+                    >
                       <mat-icon color="warn">close</mat-icon>
                     </button>
                     <div class="file-info">
@@ -685,15 +814,15 @@
               [(ngModel)]="userInput"
               (keydown.enter)="sendMessage($event)"
               placeholder="Type a Message..."
-              style="caret-color: white"
+              style="caret-color: black"
             ></textarea>
             <div class="chat-input-actions">
               <div>
                 <button
-                mat-icon-button
-                (click)="fileInput.click()"
-                class="function-event-button"
-                matTooltip="Upload local file"
+                  mat-icon-button
+                  (click)="fileInput.click()"
+                  class="function-event-button"
+                  matTooltip="Upload local file"
                 >
                   <mat-icon>attach_file</mat-icon>
                 </button>
@@ -717,9 +846,13 @@
                   matSuffix
                   (click)="toggleAudioRecording()"
                   [ngStyle]="{
-                    'background-color': isAudioRecording ? 'rgb(234, 67, 53)' : 'rgb(51, 53, 55)'
+                    'background-color': isAudioRecording
+                      ? 'rgb(234, 67, 53)'
+                      : 'rgb(51, 53, 55)',
                   }"
-                  [matTooltip]="isAudioRecording ? 'Turn off microphone' : 'Use microphone'"
+                  [matTooltip]="
+                    isAudioRecording ? 'Turn off microphone' : 'Use microphone'
+                  "
                 >
                   <mat-icon>mic</mat-icon>
                 </button>
@@ -728,9 +861,13 @@
                   matSuffix
                   (click)="toggleVideoRecording()"
                   [ngStyle]="{
-                    'background-color': isVideoRecording ? 'rgb(234, 67, 53)' : 'rgb(51, 53, 55)'
+                    'background-color': isVideoRecording
+                      ? 'rgb(234, 67, 53)'
+                      : 'rgb(51, 53, 55)',
                   }"
-                  [matTooltip]="isVideoRecording ? 'Turn off camera' : 'Use camera'"
+                  [matTooltip]="
+                    isVideoRecording ? 'Turn off camera' : 'Use camera'
+                  "
                 >
                   <mat-icon>videocam</mat-icon>
                 </button>
